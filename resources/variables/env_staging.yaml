@@ -1,0 +1,6 @@
+# Staging environment variables
+# Usage: robot --variablefile resources/variables/env_staging.yaml tests/
+BASE_URL: "https://staging.example.com"
+API_BASE_URL: "https://api.staging.example.com"
+DEFAULT_USERNAME: "staging_user"
+DEFAULT_PASSWORD: "staging_pass123"

@@ -1,0 +1,35 @@
+# Test results
+results/
+output.xml
+log.html
+report.html
+selenium-screenshot-*.png
+browser/screenshot-*.png
+pabot_results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Browser library
+.playwright/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

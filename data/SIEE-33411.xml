@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<Envlope xmlns:web="http://www.example.com/webservice">
+    <Header>
+        <web:Token>12345</web:Token>
+        <web:Session>xyz-987</web:Session>
+        <web:Username>admin_user1</web:Username>
+    </Header>
+    <Body>
+        <Message>Hello, how can I assist you today?</Message>
+    </Body>
+</Envlope>

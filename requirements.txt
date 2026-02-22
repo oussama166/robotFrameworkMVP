@@ -1,0 +1,16 @@
+# Robot Framework core
+robotframework>=7.0
+
+# Browser library (Playwright-based)
+robotframework-browser>=18.0
+
+# API testing
+robotframework-requests>=0.9
+
+# Data-driven testing
+robotframework-datadriver>=1.8
+PyYAML>=6.0
+
+# Utilities
+robotframework-pabot>=2.16    # Parallel execution
+robotframework-debuglibrary>=2.0  # Debugging support

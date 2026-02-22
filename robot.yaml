@@ -1,0 +1,19 @@
+# Robot Framework default run configuration
+# Usage: robot --argumentfile robot.yaml tests/
+
+# Output
+--outputdir results
+--loglevel TRACE
+
+# Tags
+# --include smoke
+
+# Variable files (uncomment the target environment)
+# --variablefile resources/variables/env_dev.yaml
+# --variablefile resources/variables/env_staging.yaml
+
+# Listeners / Prerun modifiers
+# --listener path/to/listener.py
+
+# Parallel (use with pabot)
+# --processes 4

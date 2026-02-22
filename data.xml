@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Envlope>
+    <Header><Token>12345</Token><Session>xyz-987</Session><Username>admin_user</Username></Header>
+    <Body>
+        <Message>Hello, how can I assist you today?</Message>
+    </Body>
+</Envlope>

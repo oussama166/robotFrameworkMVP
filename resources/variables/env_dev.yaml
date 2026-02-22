@@ -1,0 +1,6 @@
+# Development environment variables
+# Usage: robot --variablefile resources/variables/env_dev.yaml tests/
+BASE_URL: "https://dev.example.com"
+API_BASE_URL: "https://api.dev.example.com"
+DEFAULT_USERNAME: "dev_user"
+DEFAULT_PASSWORD: "dev_pass123"

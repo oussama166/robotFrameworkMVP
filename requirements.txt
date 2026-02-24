@@ -1,16 +1,16 @@
-# Robot Framework core
-robotframework>=7.0
+# Core
+robotframework==3.1.2
 
-# Browser library (Playwright-based)
-robotframework-browser>=18.0
+# Fix des conflits de dépendances
+protobuf>=3.20.3,<5.0.0
+wrapt>=1.14,<2.0.0
 
-# API testing
-robotframework-requests>=0.9
+# Testing Libraries (Versions compatibles RF 3.1)
+robotframework-requests==0.7.1
+robotframework-seleniumlibrary==4.5.0
+robotframework-datadriver==1.0.0
+robotframework-pabot==1.10.0
+robotframework-debuglibrary==1.1.4
 
-# Data-driven testing
-robotframework-datadriver>=1.8
+# Autres outils
 PyYAML>=6.0
-
-# Utilities
-robotframework-pabot>=2.16    # Parallel execution
-robotframework-debuglibrary>=2.0  # Debugging support

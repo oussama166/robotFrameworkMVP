@@ -21,3 +21,7 @@ ${LONG_TIMEOUT}         30s
 # Paths
 ${DATA_DIR}             ${CURDIR}/../../data
 ${IMPORT_CMD}           ${DATA_DIR}/SIEE-33411.xml
+
+# Environnement ciblé : 'ap2' ou 'dev3' (par défaut 'ap2')
+${TARGET_ENV}           ap2
+

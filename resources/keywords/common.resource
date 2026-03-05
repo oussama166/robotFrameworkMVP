@@ -16,31 +16,18 @@ Add Missing Authentication Elements To Header
     
     File Should Exist    ${doc_path}
     ${xml}=    Parse Xml    ${doc_path}
-    
-    # 1. Ajouter le namespace au root (Envelope)
-    Set Element Attribute    ${xml}    xmlns:web    ${ns_url}
-    
-    # 2. Créer le dictionnaire
-    ${header_elements}=    Create Dictionary
-    ...    Token=${CLI_TOKEN}
-    ...    Session=${CLI_SESSION}
-    ...    Username=${CLI_USERNAME}
-    
-    # 3. Boucle FOR (Syntaxe RF 3.x)
-    ${keys}=    Get Dictionary Keys    ${header_elements}
-    FOR    ${tag_name}    IN    @{keys}
-        ${tag_value}=    Get From Dictionary    ${header_elements}    ${tag_name}
-        ${count}=    Get Element Count    ${xml}    xpath=Header/${tag_name}
-        
-        # Utilisation de Run Keyword If pour simuler le bloc IF
-        Run Keyword If    ${count} == 0    Add Web Element To Header    ${xml}    ${prefix}    ${tag_name}    ${tag_value}
-    END
-    
+    # Récupérer l'environnement cible (défaut 'ap2')
+    ${env}=    Get Variable Value    ${TARGET_ENV}    ap2
+
+    # Si on est sur 'dev3' -> ajouter les éléments d'authentification
+    Run Keyword If    '${env}' == 'dev3'    Handle Dev3 Authentication    ${xml}    ${prefix}    ${ns_url}
+    ...    ELSE    Clear Header    ${xml}
+
     # 4. Save et Log
     Save Xml    ${xml}    ${doc_path}
     ${result}=  Element To String    ${xml}
     Log    Updated XML Data:\n${result}
-    Pretty Print Xml    ${doc_path}  # Assure-toi que ton script python est bien importé
+    Pretty Print Xml    ${doc_path}
 
 Add Web Element To Header
     [Arguments]    ${xml}    ${prefix}    ${tag_name}    ${tag_value}
@@ -52,3 +39,27 @@ Add Web Element To Header
     
     # 3. Ajout au parent
     Add Element    ${xml}    ${new_element}    xpath=Header
+
+Handle Dev3 Authentication
+    [Arguments]    ${xml}    ${prefix}    ${ns_url}
+    # 1. Ajouter le namespace au root (Envelope)
+    Set Element Attribute    ${xml}    xmlns:web    ${ns_url}
+
+    # 2. Créer le dictionnaire
+    ${header_elements}=    Create Dictionary
+    ...    Token=${CLI_TOKEN}
+    ...    Session=${CLI_SESSION}
+    ...    Username=${CLI_USERNAME}
+
+    # 3. Boucle FOR (Syntaxe RF 3.x)
+    ${keys}=    Get Dictionary Keys    ${header_elements}
+    FOR    ${tag_name}    IN    @{keys}
+        ${tag_value}=    Get From Dictionary    ${header_elements}    ${tag_name}
+        ${count}=    Get Element Count    ${xml}    xpath=Header/${tag_name}
+        Run Keyword If    ${count} == 0    Add Web Element To Header    ${xml}    ${prefix}    ${tag_name}    ${tag_value}
+    END
+
+Clear Header
+    [Arguments]    ${xml}
+    # Vide le noeud Header si présent
+    Evaluate    ${xml}.getroot().find('Header').clear()    modules=xml.etree.ElementTree
